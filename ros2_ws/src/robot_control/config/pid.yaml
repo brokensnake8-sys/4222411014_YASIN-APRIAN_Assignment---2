@@ -1,0 +1,9 @@
+# Parameter PID kecepatan motor (hasil tuning di motor_sim, setpoint 5 rad/s)
+# Kp=0.3 Ki=0.3 : settling 2.92 s, masih ada error 0.095 rad/s di akhir 3 s
+# Kp=0.5 Ki=1.0 : settling 0.25 s, overshoot ~0 %, error akhir ~0
+pid_kecepatan:
+  kp: 0.5
+  ki: 1.0
+  kd: 0.0
+  out_min: -1.0
+  out_max: 1.0

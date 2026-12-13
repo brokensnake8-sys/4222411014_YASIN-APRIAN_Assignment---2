@@ -24,7 +24,7 @@ robot-yasin/
 |---|---|
 | `robot_control/pid.py` | Kelas `PID` diskrit dengan saturasi keluaran |
 | `robot_control/motor_sim.py` | Model motor DC orde-1 untuk uji loop tertutup |
-| `config/pid.yaml` | Parameter hasil tuning (Kp=0.5, Ki=1.0, Kd=0) |
+| `config/pid.yaml` | Parameter hasil tuning (Kp=0.5, Ki=3.0, Kd=0, anti-windup aktif) |
 | `test/` | Unit test yang dijalankan otomatis oleh CI |
 
 ### Menjalankan unit test
@@ -39,7 +39,7 @@ python -m pytest -v test
 
 ```bash
 cd ros2_ws/src/robot_control
-python robot_control/motor_sim.py 0.5 1.0 0.0   # Kp Ki Kd
+python robot_control/motor_sim.py 0.5 3.0 0.0   # Kp Ki Kd
 ```
 
 ## Alur kerja

@@ -12,11 +12,11 @@ def skenario_setpoint_tak_tercapai(pid):
 
 
 def test_tanpa_anti_windup_robot_tertahan_di_kecepatan_tinggi():
-    w, _ = skenario_setpoint_tak_tercapai(PID(0.5, 1.0, 0.0, anti_windup=False))
+    w, _ = skenario_setpoint_tak_tercapai(PID(0.5, 3.0, 0.0, anti_windup=False))
     assert w > 9.0          # 2 s setelah setpoint turun, masih jauh dari 5
 
 
 def test_anti_windup_kembali_ke_setpoint():
-    w, integral = skenario_setpoint_tak_tercapai(PID(0.5, 1.0, 0.0))
+    w, integral = skenario_setpoint_tak_tercapai(PID(0.5, 3.0, 0.0))
     assert abs(w - 5.0) < 0.1
     assert abs(integral) < 1.5

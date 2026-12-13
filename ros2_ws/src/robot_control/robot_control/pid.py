@@ -29,6 +29,9 @@ class PID:
 
     def update(self, setpoint, measurement, dt):
         """Hitung satu langkah PID. dt dalam detik, harus > 0."""
+        # dt dipakai sebagai pembagi pada suku derivatif: dt = 0 memicu
+        # ZeroDivisionError, dan dt < 0 membalik tanda derivatif serta membuat
+        # integrator berjalan mundur. Karena itu dt wajib positif.
         if dt <= 0:
             raise ValueError('dt harus lebih besar dari nol')
         error = setpoint - measurement

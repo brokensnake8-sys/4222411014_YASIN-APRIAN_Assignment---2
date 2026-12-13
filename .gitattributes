@@ -1,0 +1,9 @@
+# .gitattributes — berkas biner yang dikelola Git LFS
+*.stl  filter=lfs diff=lfs merge=lfs -text
+*.dae  filter=lfs diff=lfs merge=lfs -text
+*.step filter=lfs diff=lfs merge=lfs -text
+
+# normalisasi akhir baris untuk berkas teks
+*.py   text eol=lf
+*.yml  text eol=lf
+*.md   text eol=lf
